@@ -24,7 +24,7 @@ const message = useMessage()
 const { toClipboard } = useClipboard()
 
 const {
-    jwt, settings, userJwt, isTelegram, openSettings, telegramApp
+    jwt, settings, userJwt, openSettings
 } = useGlobalState()
 
 const { t } = useScopedI18n('components.AddressSelect')
@@ -115,40 +115,10 @@ const buildUserOptions = async () => {
     return children;
 }
 
-const buildTelegramOptions = async () => {
-    const children = [];
-    try {
-        const data = await api.fetch(`/telegram/get_bind_address`, {
-            method: 'POST',
-            body: JSON.stringify({
-                initData: telegramApp.value.initData
-            })
-        });
-        for (const row of data || []) {
-            if (!row?.address || !row?.jwt) continue;
-            const label = formatAddressLabel(row.address);
-            const key = `tg:${row.jwt}`;
-            const option = { label, value: getOptionValue(key, 'tg', row.jwt, row.address), address: row.address };
-            if (settings.value.address && row.address === settings.value.address) {
-                addressValue.value = option.value;
-            }
-            children.push(option);
-        }
-    } catch (error) {
-        message.error(error.message || "error");
-    }
-    return children;
-}
-
 const refreshAddressOptions = async () => {
     addressLoading.value = true;
     addressValue.value = null;
     try {
-        if (isTelegram.value) {
-            const telegramChildren = await buildTelegramOptions();
-            addressOptions.value = telegramChildren;
-            return;
-        }
         const groups = [];
         if (userJwt.value) {
             const userChildren = await buildUserOptions();
@@ -174,7 +144,7 @@ const refreshAddressOptions = async () => {
 
 const onAddressChange = async (value) => {
     if (!value) return;
-    if (value.scope === 'local' || value.scope === 'tg') {
+    if (value.scope === 'local') {
         jwt.value = value.payload;
         location.reload();
         return;
@@ -207,7 +177,7 @@ onMounted(async () => {
     await refreshAddressOptions();
 });
 
-watch([userJwt, isTelegram, () => settings.value.address], async () => {
+watch([userJwt, () => settings.value.address], async () => {
     await refreshAddressOptions();
 });
 </script>

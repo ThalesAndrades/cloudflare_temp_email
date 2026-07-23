@@ -1,7 +1,6 @@
 import { Context, Hono } from 'hono'
 import { Jwt } from 'hono/utils/jwt'
 import { createMimeMessage } from 'mimetext';
-import { Resend } from 'resend';
 import { WorkerMailer, WorkerMailerOptions } from 'worker-mailer';
 
 import i18n from '../i18n';
@@ -72,34 +71,6 @@ export const sendMailByBinding = async (
         subject,
         ...(is_html ? { html: content } : { text: content }),
     });
-}
-
-const sendMailByResend = async (
-    c: Context<HonoCustomType>, address: string,
-    reqJson: {
-        from_name: string, to_mail: string, to_name: string,
-        subject: string, content: string, is_html: boolean
-    }
-): Promise<void> => {
-    const mailDomain = getMailDomain(address);
-    const token = c.env[
-        `RESEND_TOKEN_${mailDomain.replace(/\./g, "_").toUpperCase()}`
-    ] || c.env.RESEND_TOKEN;
-    const resend = new Resend(token);
-    const { data, error } = await resend.emails.send({
-        from: reqJson.from_name ? `${reqJson.from_name} <${address}>` : address,
-        to: reqJson.to_name ? `${reqJson.to_name} <${reqJson.to_mail}>` : reqJson.to_mail,
-        subject: reqJson.subject,
-        ...(reqJson.is_html ? {
-            html: reqJson.content,
-        } : {
-            text: reqJson.content,
-        })
-    });
-    if (error) {
-        throw new Error(`Resend error: ${error.name} ${error.message}`);
-    }
-    console.log(`Resend success: ${JSON.stringify(data)}`);
 }
 
 const sendMailBySmtp = async (
@@ -176,10 +147,6 @@ export const sendMail = async (
     }
     await ensureSendMailLimit(c);
 
-    // send to verified address list, do not update balance
-    const resendEnabled = c.env.RESEND_TOKEN || c.env[
-        `RESEND_TOKEN_${mailDomain.replace(/\./g, "_").toUpperCase()}`
-    ];
     // send by smtp
     const smtpConfigMap = getJsonObjectValue<Record<string, WorkerMailerOptions>>(c.env.SMTP_CONFIG);
     const smtpConfig = getDomainMapValue(smtpConfigMap, mailDomain);
@@ -197,10 +164,6 @@ export const sendMail = async (
     // send mail workflow
     if (sendByVerifiedAddressList) {
         // do not update balance
-    }
-    // send by resend
-    else if (resendEnabled) {
-        await sendMailByResend(c, address, reqJson);
     }
     else if (smtpConfig) {
         await sendMailBySmtp(c, address, reqJson, smtpConfig);

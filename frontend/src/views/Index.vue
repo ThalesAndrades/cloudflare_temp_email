@@ -15,12 +15,10 @@ import AutoReply from './index/AutoReply.vue';
 import AccountSettings from './index/AccountSettings.vue';
 import Appearance from './common/Appearance.vue';
 import Webhook from './index/Webhook.vue';
-import Attachment from './index/Attachment.vue';
 import About from './common/About.vue';
 import SimpleIndex from './index/SimpleIndex.vue';
 
 const { loading, settings, openSettings, indexTab, globalTabplacement, useSimpleIndex } = useGlobalState()
-const message = useMessage()
 const route = useRoute()
 const isMobile = useIsMobile()
 
@@ -52,26 +50,6 @@ const deleteSenboxMail = async (curMailId) => {
 const fetchSenboxData = async (limit, offset) => {
   return await api.fetch(`/api/sendbox?limit=${limit}&offset=${offset}`);
 };
-
-const saveToS3 = async (mail_id, filename, blob) => {
-  try {
-    const { url } = await api.fetch(`/api/attachment/put_url`, {
-      method: 'POST',
-      body: JSON.stringify({ key: `${mail_id}/${filename}` })
-    });
-    // upload to s3 by formdata
-    const formData = new FormData();
-    formData.append(filename, blob);
-    await fetch(url, {
-      method: 'PUT',
-      body: formData
-    });
-    message.success(t('saveToS3Success'));
-  } catch (error) {
-    console.error(error);
-    message.error(error.message || "save to s3 error");
-  }
-}
 
 const mailBoxKey = ref("")
 const mailIdQuery = ref("")
@@ -125,8 +103,8 @@ onMounted(() => {
               </n-button>
             </n-input-group>
           </div>
-          <MailBox :key="mailBoxKey" :showEMailTo="false" :showReply="openSettings.enableSendMail" :showSaveS3="openSettings.isS3Enabled"
-            :saveToS3="saveToS3" :enableUserDeleteEmail="openSettings.enableUserDeleteEmail"
+          <MailBox :key="mailBoxKey" :showEMailTo="false" :showReply="openSettings.enableSendMail"
+            :enableUserDeleteEmail="openSettings.enableUserDeleteEmail"
             :fetchMailData="fetchMailData" :deleteMail="deleteMail" :showFilterInput="true" />
         </n-tab-pane>
         <n-tab-pane v-if="openSettings.enableSendMail" name="sendbox" :tab="t('sendbox')">
@@ -147,9 +125,6 @@ onMounted(() => {
         </n-tab-pane>
         <n-tab-pane v-if="openSettings.enableWebhook" name="webhook" :tab="t('webhookSettings')">
           <Webhook />
-        </n-tab-pane>
-        <n-tab-pane v-if="openSettings.isS3Enabled" name="s3_attachment" :tab="t('s3Attachment')">
-          <Attachment />
         </n-tab-pane>
         <n-tab-pane v-if="openSettings.enableIndexAbout" name="about" :tab="t('about')">
           <About />

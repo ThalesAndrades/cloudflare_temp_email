@@ -95,22 +95,6 @@ const presets: WebhookPreset[] = [
         },
     },
     {
-        name: 'Telegram Bot',
-        doc: 'https://core.telegram.org/bots/api#sendmessage',
-        settings: {
-            enabled: true,
-            url: 'https://api.telegram.org/botYOUR_BOT_TOKEN/sendMessage',
-            method: 'POST',
-            headers: JSON.stringify({
-                'Content-Type': 'application/json',
-            }, null, 2),
-            body: JSON.stringify({
-                "chat_id": "YOUR_CHAT_ID",
-                "text": "New Email\nFrom: ${from}\nTo: ${to}\nSubject: ${subject}\nURL: ${url}"
-            }, null, 2),
-        },
-    },
-    {
         name: 'WeChat Work',
         doc: 'https://developer.work.weixin.qq.com/document/path/91770',
         settings: {

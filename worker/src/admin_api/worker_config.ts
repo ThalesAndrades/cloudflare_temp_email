@@ -2,7 +2,6 @@ import { Context } from 'hono';
 
 import utils from '../utils';
 import { CONSTANTS } from '../constants';
-import { isS3Enabled } from '../mails_api/s3_attachment';
 
 export default {
     getConfig: async (c: Context<HonoCustomType>) => {
@@ -43,7 +42,6 @@ export default {
             "ENABLE_AUTO_REPLY": utils.getBooleanValue(c.env.ENABLE_AUTO_REPLY),
             "COPYRIGHT": c.env.COPYRIGHT,
             "ENABLE_WEBHOOK": utils.getBooleanValue(c.env.ENABLE_WEBHOOK),
-            "S3_ENABLED": isS3Enabled(c),
             "VERSION": CONSTANTS.VERSION,
             "DISABLE_SHOW_GITHUB": utils.getBooleanValue(c.env.DISABLE_SHOW_GITHUB),
             "DISABLE_SHOW_GITHUB_FOR_USER": utils.getBooleanValue(c.env.DISABLE_SHOW_GITHUB_FOR_USER),
