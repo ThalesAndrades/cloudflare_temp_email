@@ -1,7 +1,6 @@
 import { Context } from "hono";
 
 import { getBooleanValue, getJsonSetting, normalizeAddressDomain } from "../utils";
-import { sendMailToTelegram } from "../telegram_api";
 import { auto_reply } from "./auto_reply";
 import { isBlocked } from "./black_list";
 import { triggerWebhook, triggerAnotherWorker, commonParseMail } from "../common";
@@ -122,17 +121,8 @@ async function email(message: ForwardableEmailMessage, env: Bindings, ctx: Execu
     // forward email
     await forwardEmail(message, env);
 
-    // AI email content extraction
+    // email content extraction (regex-based)
     const aiExtractResult = await extractEmailInfo(parsedEmailContext, env, message_id, toAddress);
-
-    // send email to telegram
-    try {
-        await sendMailToTelegram(
-            { env: env } as Context<HonoCustomType>,
-            toAddress, parsedEmailContext, message_id, aiExtractResult);
-    } catch (error) {
-        console.error("send mail to telegram error", error);
-    }
 
     // send webhook
     try {

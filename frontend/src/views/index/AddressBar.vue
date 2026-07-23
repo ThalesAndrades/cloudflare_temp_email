@@ -7,7 +7,6 @@ import { User, ExchangeAlt } from '@vicons/fa'
 import { useGlobalState } from '../../store'
 import { api } from '../../api'
 import Login from '../common/Login.vue'
-import TelegramAddress from './TelegramAddress.vue'
 import LocalAddress from './LocalAddress.vue'
 import AddressManagement from '../user/AddressManagement.vue'
 import { getRouterPathWithLang } from '../../utils'
@@ -18,7 +17,7 @@ const router = useRouter()
 
 const {
     jwt, settings, showAddressCredential, userJwt,
-    isTelegram, addressPassword
+    addressPassword
 } = useGlobalState()
 
 const { locale, t } = useScopedI18n('views.index.AddressBar')
@@ -52,9 +51,6 @@ onMounted(async () => {
                 </AddressSelect>
             </n-alert>
         </div>
-        <div v-else-if="isTelegram">
-            <TelegramAddress />
-        </div>
         <div v-else-if="userJwt" class="center">
             <n-card :bordered="false" embedded style="max-width: 900px; width: 100%;">
                 <AddressManagement />
@@ -79,8 +75,7 @@ onMounted(async () => {
             :address-password="addressPassword" />
         <n-modal v-model:show="showAddressManage" preset="card" :title="t('addressManage')"
             style="width: 720px;">
-            <TelegramAddress v-if="isTelegram" />
-            <AddressManagement v-else-if="userJwt" />
+            <AddressManagement v-if="userJwt" />
             <LocalAddress v-else />
         </n-modal>
     </div>

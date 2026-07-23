@@ -9,7 +9,6 @@ import { api as mailsApi } from './mails_api'
 import { api as userApi } from './user_api';
 import { api as adminApi } from './admin_api';
 import { api as apiSendMail } from './mails_api/send_mail_api'
-import { api as telegramApi } from './telegram_api'
 
 import i18n from './i18n';
 import { email } from './email';
@@ -22,7 +21,6 @@ const API_PATHS = [
 	"/open_api/",
 	"/user_api/",
 	"/admin/",
-	"/telegram/",
 	"/external/",
 ];
 
@@ -53,7 +51,7 @@ app.use('/*', async (c, next) => {
 
 	// check header x-custom-auth
 	const passwords = getPasswords(c);
-	if (!c.req.path.startsWith("/open_api") && !c.req.path.startsWith("/telegram/") && passwords && passwords.length > 0) {
+	if (!c.req.path.startsWith("/open_api") && passwords && passwords.length > 0) {
 		const auth = c.req.raw.headers.get("x-custom-auth");
 		if (!auth || !passwords.includes(auth)) {
 			return c.text(msgs.CustomAuthPasswordMsg, 401)
@@ -259,7 +257,6 @@ app.route('/', mailsApi)
 app.route('/', userApi)
 app.route('/', adminApi)
 app.route('/', apiSendMail)
-app.route('/', telegramApi)
 
 const health_check = async (c: Context<HonoCustomType>) => {
 	const lang = c.req.raw.headers.get("x-lang") || c.env.DEFAULT_LANG;

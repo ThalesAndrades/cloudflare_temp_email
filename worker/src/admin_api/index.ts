@@ -16,7 +16,6 @@ import admin_mail_api from './admin_mail_api'
 import { sendMailbyAdmin, sendMailByBindingAdmin } from './send_mail'
 import db_api from './db_api'
 import ip_blacklist_settings from './ip_blacklist_settings'
-import ai_extract_settings from './ai_extract_settings'
 import e2e_test_api from './e2e_test_api'
 
 export const api = new Hono<HonoCustomType>()
@@ -98,10 +97,6 @@ api.post('admin/db_migration', db_api.migrate)
 // IP blacklist settings
 api.get('/admin/ip_blacklist/settings', ip_blacklist_settings.getIpBlacklistSettings)
 api.post('/admin/ip_blacklist/settings', ip_blacklist_settings.saveIpBlacklistSettings)
-
-// AI extract settings
-api.get('/admin/ai_extract/settings', ai_extract_settings.getAiExtractSettings)
-api.post('/admin/ai_extract/settings', ai_extract_settings.saveAiExtractSettings)
 
 // E2E test endpoints
 api.post('/admin/test/seed_mail', e2e_test_api.seedMail)

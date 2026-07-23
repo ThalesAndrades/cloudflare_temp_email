@@ -24,7 +24,6 @@ type Bindings = {
     RATE_LIMITER: RateLimit
     SEND_MAIL: SendEmail
     ASSETS: Fetcher
-    AI: Ai
 
     // config
     DEFAULT_LANG: string | undefined
@@ -82,38 +81,16 @@ type Bindings = {
     REMOVE_ALL_ATTACHMENT: string | boolean | undefined
     REMOVE_EXCEED_SIZE_ATTACHMENT: string | boolean | undefined
 
-    // s3 config
-    S3_ENDPOINT: string | undefined
-    S3_ACCESS_KEY_ID: string | undefined
-    S3_SECRET_ACCESS_KEY: string | undefined
-    S3_BUCKET: string | undefined
-    S3_URL_EXPIRES: number | undefined
-
     // cf turnstile
     CF_TURNSTILE_SITE_KEY: string | undefined
     CF_TURNSTILE_SECRET_KEY: string | undefined
-
-    // resend
-    RESEND_TOKEN: string | undefined
-    [key: `RESEND_TOKEN_${string}`]: string | undefined
 
     // SMTP config
     SMTP_CONFIG: string | object | undefined
     SEND_MAIL_DOMAINS: string | string[] | undefined
 
-    // telegram config
-    TELEGRAM_BOT_TOKEN: string
-    TG_MAX_ADDRESS: number | undefined
-    TG_BOT_INFO: string | object | undefined
-    TG_ALLOW_USER_LANG: string | boolean | undefined
-    ENABLE_TG_PUSH_ATTACHMENT: string | boolean | undefined
-
     // webhook config
     FRONTEND_URL: string | undefined
-
-    // AI extraction config
-    ENABLE_AI_EMAIL_EXTRACT: string | boolean | undefined
-    AI_EXTRACT_MODEL: string | undefined
 
     // gzip compression for raw_mails
     ENABLE_MAIL_GZIP: string | boolean | undefined
