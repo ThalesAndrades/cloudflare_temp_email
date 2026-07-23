@@ -68,7 +68,7 @@ cp wrangler.toml.template wrangler.toml
 Ajuste no mínimo:
 
 - `DOMAINS` e `DEFAULT_DOMAINS` → o(s) seu(s) domínio(s), ex.: `["seudominio.com"]`
-- `JWT_SECRET` → um segredo forte e único: `openssl rand -base64 32`
+- `JWT_SECRET` → um segredo forte e único: `openssl rand -base64 32`. Em produção, prefira defini-lo como **segredo** (fora do `wrangler.toml`) com `wrangler secret put JWT_SECRET`
 - `ADMIN_PASSWORDS` → sua senha de administrador (descomente a linha)
 - Bloco `[[d1_databases]]` → `database_name` e `database_id` do Passo 3
 - (Opcional) descomente o bloco `send_email = [{ name = "SEND_MAIL" }]` para permitir envio
@@ -121,7 +121,7 @@ pnpm run deploy          # publica no Cloudflare Pages
 - **Enviar** e-mails exige um método:
   - **Binding `SEND_MAIL`** (Email Routing) — descomente `send_email` no `wrangler.toml`.
     Só é possível enviar para **endereços verificados** no Email Routing.
-  - **SMTP próprio** — preencha `SMTP_CONFIG` no `wrangler.toml` com host/porta/credenciais.
+  - **SMTP próprio** — configure `SMTP_CONFIG` com host/porta/credenciais. Por conter senha, prefira defini-lo como **segredo**: `wrangler secret put SMTP_CONFIG`.
 - Para **boa entregabilidade** ao enviar, configure no DNS: **SPF**, **DKIM** e **DMARC**
   do provedor de envio.
 

@@ -13,8 +13,8 @@ export default {
         if (locale === "zh") return zh;
         if (locale === "pt" || locale === "pt-BR") return pt;
 
-        // fallback language
-        return pt;
+        // fallback language (production defaults to pt-BR via DEFAULT_LANG)
+        return en;
     },
     getMessagesbyContext: (
         c: Context<HonoCustomType>
@@ -25,7 +25,7 @@ export default {
         if (locale === "zh") return zh;
         if (locale === "pt" || locale === "pt-BR") return pt;
 
-        // fallback language
-        return pt;
+        // fallback language (production defaults to pt-BR via DEFAULT_LANG)
+        return en;
     }
 }
