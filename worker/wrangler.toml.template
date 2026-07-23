@@ -23,12 +23,12 @@ keep_vars = true
 # send_email = [
 #    { name = "SEND_MAIL" },
 # ]
-# Domínios autorizados a enviar pelo binding (opcional; vazio = todos)
-# SEND_MAIL_DOMAINS = ["seudominio.com", "mail.seudominio.com"]
 
 [vars]
 # Idioma padrão da interface e das mensagens (pt-BR por padrão)
 DEFAULT_LANG = "pt-BR"
+# Domínios autorizados a enviar pelo binding SEND_MAIL (opcional; vazio = todos)
+# SEND_MAIL_DOMAINS = ["seudominio.com", "mail.seudominio.com"]
 # TITLE = "E-mail Temporário" # título personalizado do site
 # ANNOUNCEMENT = "Aviso personalizado"
 # Mostrar o aviso sempre, mesmo sem alterações
@@ -71,7 +71,10 @@ DOMAINS = ["seudominio.com"] # todos os domínios
 #    { domains = ["seudominio.com"], role = "vip", prefix = "vip" },
 #    { domains = ["seudominio.com"], role = "admin", prefix = "" },
 # ]
-# IMPORTANTE: gere um segredo forte e único (ex.: openssl rand -base64 32)
+# IMPORTANTE: gere um segredo forte e único (ex.: openssl rand -base64 32).
+# Em produção, prefira defini-lo como segredo em vez de texto puro aqui:
+#   wrangler secret put JWT_SECRET
+# (mantenha o valor de exemplo abaixo apenas para desenvolvimento local)
 JWT_SECRET = "xxx"
 BLACK_LIST = ""
 # Permitir que usuários criem endereços
@@ -96,6 +99,8 @@ ENABLE_AUTO_REPLY = false
 # }
 # """
 # Envio de e-mail via SMTP próprio (por domínio). Alternativa ao binding SEND_MAIL.
+# Contém credenciais: em produção, defina como segredo (`wrangler secret put SMTP_CONFIG`)
+# em vez de deixar a senha em texto puro aqui.
 # SMTP_CONFIG = """
 # {
 #   "seudominio.com": {

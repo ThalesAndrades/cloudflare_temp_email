@@ -92,7 +92,7 @@ test.describe('Webhook — triggered on incoming mail', () => {
         `MIME-Version: 1.0`,
         `Content-Type: text/plain; charset=utf-8`,
         ``,
-        `Webhook trigger test body`,
+        `Your verification code is 654321`,
       ].join('\r\n');
 
       const res = await request.post(`${WORKER_URL}/admin/test/receive_mail`, {
@@ -100,11 +100,6 @@ test.describe('Webhook — triggered on incoming mail', () => {
           from,
           to: address,
           raw,
-          ai_extract_result: {
-            type: 'auth_code',
-            result: '654321',
-            result_text: 'Login verification code',
-          },
         },
       });
       expect(res.ok()).toBe(true);
@@ -118,9 +113,10 @@ test.describe('Webhook — triggered on incoming mail', () => {
       expect(payload.from).toContain('webhook-sender@test.example.com');
       expect(payload.to).toBe(address);
       expect(payload.subject).toBe(subject);
+      // Extraction now comes from the built-in regex extractor (result_text is empty)
       expect(payload.aiExtractType).toBe('auth_code');
       expect(payload.aiExtractResult).toBe('654321');
-      expect(payload.aiExtractResultText).toBe('Login verification code');
+      expect(payload.aiExtractResultText).toBe('');
     } finally {
       server.close();
     }
