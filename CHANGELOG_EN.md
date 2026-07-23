@@ -6,6 +6,18 @@
   <a href="CHANGELOG_EN.md">English</a>
 </p>
 
+## Customization (pt-BR)
+
+### Changes
+
+- refactor: |Project| UI and messages now default to **Brazilian Portuguese** (frontend and backend)
+- refactor: |Telegram| Removed the bot, mini app and Telegram push (backend, frontend, CI and docs)
+- refactor: |Send| Removed Resend; sending now uses the Cloudflare `SEND_MAIL` binding or a **self-hosted SMTP** (`SMTP_CONFIG`)
+- refactor: |Attachments| Removed S3/R2 attachment storage; received-mail attachments are still shown
+- refactor: |Extract| Verification-code extraction now uses **only the built-in regex** extractor (no Workers AI)
+- chore: |CI| Removed third-party/upstream workflows (PR-Agent and Upstream Sync) and the Telegram frontend builds
+- docs: |Deploy| Added a Portuguese deployment guide (`DEPLOY.pt-BR.md`) and a pt-BR README
+
 ## v1.10.0(main)
 
 ### Features

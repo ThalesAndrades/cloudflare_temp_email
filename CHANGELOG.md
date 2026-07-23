@@ -6,6 +6,18 @@
   <a href="CHANGELOG_EN.md">English</a>
 </p>
 
+## Personalização (pt-BR)
+
+### Alterações
+
+- refactor: |Projeto| Interface e mensagens agora em **português do Brasil** por padrão (frontend e backend)
+- refactor: |Telegram| Removidos o bot, o mini app e o push por Telegram (backend, frontend, CI e docs)
+- refactor: |Envio| Removido o Resend; o envio passa a usar o binding `SEND_MAIL` da Cloudflare ou **SMTP próprio** (`SMTP_CONFIG`)
+- refactor: |Anexos| Removido o armazenamento de anexos em S3/R2; anexos de e-mails recebidos continuam visíveis
+- refactor: |Extração| A extração de código de verificação passa a usar **apenas o regex embutido** (sem Workers AI)
+- chore: |CI| Removidos os fluxos de terceiros/upstream (PR-Agent e Upstream Sync) e os builds do frontend Telegram
+- docs: |Deploy| Adicionados o guia de implantação em português (`DEPLOY.pt-BR.md`) e o README em pt-BR
+
 ## v1.10.0(main)
 
 ### Features
